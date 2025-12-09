@@ -39,8 +39,13 @@
 - **知识库**: 本地化运维文档管理，支持全文检索。
 
 ## 📸 截图预览
-
-*(在此处添加软件主界面截图)*
+<img width="1641" height="1074" alt="image" src="https://github.com/user-attachments/assets/9406630c-f654-49e8-a879-76622ea14a65" />
+<img width="1638" height="1076" alt="image" src="https://github.com/user-attachments/assets/b60c53e2-4350-4c06-97a5-ec0443405d5f" />
+<img width="1639" height="1143" alt="image" src="https://github.com/user-attachments/assets/234e255a-4d44-4c86-a6a1-b62dbf2f4c86" />
+<img width="1645" height="1075" alt="image" src="https://github.com/user-attachments/assets/8ca2b835-4739-4bb0-a77a-6187b4958d3a" />
+<img width="1639" height="1071" alt="image" src="https://github.com/user-attachments/assets/f26217a0-0a03-452a-ac05-f5762ada22a0" />
+<img width="1637" height="1070" alt="image" src="https://github.com/user-attachments/assets/6b236e88-ec7f-4916-87fb-da2f33e3d3a3" />
+<img width="1639" height="1074" alt="image" src="https://github.com/user-attachments/assets/948af9d3-df13-4626-aed2-4a49c6a686fa" />
 
 ## 🛠️ 安装与运行
 
@@ -71,9 +76,8 @@
 代码不易，头发掉光。👴
 如果这个工具帮你节省了时间，避免了加班，或者解决了棘手的故障，不妨请作者喝杯咖啡，支持我继续更新！
 
-| 微信支付 | 支付宝 |
-| :---: | :---: |
-| *(在此处替换为你的微信收款码)* | *(在此处替换为你的支付宝收款码)* |
+| 微信支付 |
+![2523f9f0-9d6c-4729-8c75-b80def2bf2d4](https://github.com/user-attachments/assets/acbcbfc6-fad6-4dd4-8d35-97baec30f56a)
 
 **你的每一次支持，都是我持续维护的动力！**
 
