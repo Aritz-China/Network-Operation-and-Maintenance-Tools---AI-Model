@@ -77,7 +77,7 @@
 如果这个工具帮你节省了时间，避免了加班，或者解决了棘手的故障，不妨请作者喝杯咖啡，支持我继续更新！
 
 | 微信支付 |
-![2523f9f0-9d6c-4729-8c75-b80def2bf2d4](https://github.com/user-attachments/assets/acbcbfc6-fad6-4dd4-8d35-97baec30f56a)
+![84cfa2d4-4934-47b6-a507-b9620ee49330](https://github.com/user-attachments/assets/0f9d098b-d2bb-4bcd-995a-c37a1485ba7d)
 
 **你的每一次支持，都是我持续维护的动力！**
 
