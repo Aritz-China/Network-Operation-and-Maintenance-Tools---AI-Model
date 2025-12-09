@@ -52,8 +52,8 @@
 
 1. **克隆仓库**
    ```bash
-   git clone https://github.com/your-username/NetworkToolkit.git
-   cd NetworkToolkit
+   git clone https://github.com/Aritz-China/Network-Operation-and-Maintenance-Tools---AI-Model.git
+   cd Network-Operation-and-Maintenance-Tools---AI-Model
    ```
 
 2. **安装依赖**
@@ -81,7 +81,7 @@
 
 如果你喜欢这个项目，请点击右上角的 **⭐️ Star** 支持一下！这对我非常重要！
 
-[![Star History Chart](https://api.star-history.com/svg?repos=your-username/NetworkToolkit&type=Date)](https://star-history.com/#your-username/NetworkToolkit&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=Aritz-China/Network-Operation-and-Maintenance-Tools---AI-Model&type=Date)](https://star-history.com/#Aritz-China/Network-Operation-and-Maintenance-Tools---AI-Model&Date)
 
 ## 🤝 贡献
 
