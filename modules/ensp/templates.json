@@ -1,0 +1,127 @@
+{
+    "二层 - VLAN": {
+        "description": "创建 VLAN 并分配端口",
+        "params": ["VLAN号", "VLAN名称", "接口列表"],
+        "template": "vlan {VLAN号}\n description {VLAN名称}\nquit\n\ninterface range {接口列表}\n port link-type access\n port default vlan {VLAN号}\nquit"
+    },
+    "二层 - Trunk 接口": {
+        "description": "配置 Trunk 接口",
+        "params": ["接口名称", "允许通过的VLAN"],
+        "template": "interface {接口名称}\n port link-type trunk\n port trunk allow-pass vlan {允许通过的VLAN}\nquit"
+    },
+    "二层 - STP/RSTP": {
+        "description": "配置 RSTP 模式和优先级",
+        "params": ["优先级"],
+        "template": "stp mode rstp\nstp priority {优先级}"
+    },
+    "二层 - MSTP": {
+        "description": "配置 MSTP 域",
+        "params": ["域名", "修订级别", "实例ID", "VLAN范围"],
+        "template": "stp mode mstp\nstp region-configuration\n region-name {域名}\n revision-level {修订级别}\n instance {实例ID} vlan {VLAN范围}\n active region-configuration\nquit"
+    },
+    "二层 - 链路聚合": {
+        "description": "配置 LACP Eth-Trunk",
+        "params": ["聚合组ID", "接口列表"],
+        "template": "interface Eth-Trunk {聚合组ID}\n mode lacp-static\nquit\n\ninterface range {接口列表}\n eth-trunk {聚合组ID}\nquit"
+    },
+    "三层 - 接口 IP": {
+        "description": "配置三层接口 IP",
+        "params": ["接口名称", "IP地址", "掩码"],
+        "template": "interface {接口名称}\n ip address {IP地址} {掩码}\nquit"
+    },
+    "三层 - 静态路由": {
+        "description": "添加静态路由",
+        "params": ["目的网段", "掩码", "下一跳"],
+        "template": "ip route-static {目的网段} {掩码} {下一跳}"
+    },
+    "三层 - OSPF": {
+        "description": "OSPF 进程配置",
+        "params": ["进程ID", "路由器ID", "区域ID", "网段", "反掩码"],
+        "template": "ospf {进程ID} router-id {路由器ID}\n area {区域ID}\n  network {网段} {反掩码}\n quit\nquit"
+    },
+    "三层 - BGP": {
+        "description": "基础 BGP 配置",
+        "params": ["AS号", "路由器ID", "邻居IP", "邻居AS"],
+        "template": "bgp {AS号}\n router-id {路由器ID}\n peer {邻居IP} as-number {邻居AS}\nquit"
+    },
+    "三层 - VRRP": {
+        "description": "VRRP 虚拟网关",
+        "params": ["接口名称", "VRID", "虚拟IP", "优先级"],
+        "template": "interface {接口名称}\n vrrp vrid {VRID} virtual-ip {虚拟IP}\n vrrp vrid {VRID} priority {优先级}\nquit"
+    },
+    "三层 - DHCP 服务端": {
+        "description": "配置 DHCP 全局地址池",
+        "params": ["地址池名称", "网段", "掩码", "网关", "DNS服务器"],
+        "template": "dhcp enable\n\nip pool {地址池名称}\n network {网段} mask {掩码}\n gateway-list {网关}\n dns-list {DNS服务器}\nquit"
+    },
+    "三层 - NAT 出口": {
+        "description": "Easy IP (NAT 出口)",
+        "params": ["ACL编号", "接口名称"],
+        "template": "interface {接口名称}\n nat outbound {ACL编号}\nquit"
+    },
+    "安全 - ACL 标准 (华为)": {
+        "description": "华为设备标准 ACL (2000-2999)",
+        "params": ["ACL编号", "规则ID", "源IP", "通配符"],
+        "template": "acl number {ACL编号}\n rule {规则ID} permit source {源IP} {通配符}\nquit"
+    },
+    "安全 - ACL 扩展 (华为)": {
+        "description": "华为设备扩展 ACL (3000-3999)",
+        "params": ["ACL编号", "规则ID", "协议", "源IP", "源通配符", "目的IP", "目的通配符", "目的端口"],
+        "template": "acl number {ACL编号}\n rule {规则ID} permit {协议} source {源IP} {源通配符} destination {目的IP} {目的通配符} destination-port eq {目的端口}\nquit"
+    },
+    "安全 - ACL 基本 (华三)": {
+        "description": "华三设备基本 ACL (2000-2999)",
+        "params": ["ACL编号", "规则ID", "源IP", "通配符"],
+        "template": "acl basic {ACL编号}\n rule {规则ID} permit source {源IP} {通配符}\nquit"
+    },
+    "安全 - ACL 高级 (华三)": {
+        "description": "华三设备高级 ACL (3000-3999)",
+        "params": ["ACL编号", "规则ID", "协议", "源IP", "源通配符", "目的IP", "目的通配符", "目的端口"],
+        "template": "acl advanced {ACL编号}\n rule {规则ID} permit {协议} source {源IP} {源通配符} destination {目的IP} {目的通配符} destination-port eq {目的端口}\nquit"
+    },
+    "安全 - IPSec VPN": {
+        "description": "基础 IPSec 策略 (IKE)",
+        "params": ["ACL编号", "对端IP", "预共享密钥", "提议名称", "策略名称"],
+        "template": "ike proposal {提议名称}\n encryption-algorithm aes-cbc-128\n authentication-algorithm sha1\nquit\n\nike peer {策略名称}\n pre-shared-key cipher {预共享密钥}\n ike-proposal {提议名称}\n remote-address {对端IP}\nquit\n\nipsec proposal {提议名称}\n esp authentication-algorithm sha1\n esp encryption-algorithm aes-128\nquit\n\nipsec policy {策略名称} 10 isakmp\n security acl {ACL编号}\n ike-peer {策略名称}\n proposal {提议名称}\nquit"
+    },
+    "安全 - 端口安全": {
+        "description": "限制接口 MAC 地址数量",
+        "params": ["接口名称", "最大MAC数"],
+        "template": "interface {接口名称}\n port-security enable\n port-security max-mac-num {最大MAC数}\n port-security protect-action shutdown\nquit"
+    },
+    "安全 - DHCP Snooping": {
+        "description": "启用 DHCP Snooping 及信任端口",
+        "params": ["信任接口"],
+        "template": "dhcp enable\ndhcp snooping enable\n\ninterface {信任接口}\n dhcp snooping trusted\nquit"
+    },
+    "系统 - SSH 服务端": {
+        "description": "启用 SSH 服务",
+        "params": ["本地用户名", "密码"],
+        "template": "stelnet server enable\naaa\n local-user {本地用户名} password cipher {密码}\n local-user {本地用户名} service-type ssh\n local-user {本地用户名} privilege level 15\nquit\nuser-interface vty 0 4\n authentication-mode aaa\n protocol inbound ssh\nquit"
+    },
+    "系统 - SNMPv2": {
+        "description": "配置 SNMPv2c",
+        "params": ["读团体名", "写团体名"],
+        "template": "snmp-agent\nsnmp-agent sys-info version v2c\nsnmp-agent community read {读团体名}\nsnmp-agent community write {写团体名}"
+    },
+    "系统 - NTP 客户端": {
+        "description": "配置 NTP 单播客户端",
+        "params": ["服务器IP"],
+        "template": "ntp-service unicast-server {服务器IP}"
+    },
+    "系统 - LLDP": {
+        "description": "全局启用 LLDP",
+        "params": [],
+        "template": "lldp enable\n"
+    },
+    "特性 - 端口镜像": {
+        "description": "配置本地端口镜像",
+        "params": ["观察端口", "镜像端口", "方向"],
+        "template": "observe-port 1 interface {观察端口}\ninterface {镜像端口}\n port-mirroring to observe-port 1 {方向}\nquit"
+    },
+    "特性 - QoS 流量监管": {
+        "description": "基础流分类与行为",
+        "params": ["类名称", "ACL编号", "行为名称", "带宽kbps"],
+        "template": "traffic classifier {类名称}\n if-match acl {ACL编号}\nquit\n\ntraffic behavior {行为名称}\n car cir {带宽kbps}\nquit\n\ntraffic policy P1\n classifier {类名称} behavior {行为名称}\nquit"
+    }
+}

@@ -1,0 +1,16 @@
+PyQt6
+paramiko
+scapy
+speedtest-cli
+telnetlib3
+pyqtgraph
+matplotlib
+requests
+pandas
+reportlab
+dnspython
+cryptography
+PyPDF2
+python-docx
+python-pptx
+psutil
