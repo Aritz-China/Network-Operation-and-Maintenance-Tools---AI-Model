@@ -1,3 +1,5 @@
+
+
 # 🛠️ NetworkToolkit - 全能网络运维瑞士军刀
 
 [![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/downloads/)
@@ -35,7 +37,7 @@
 
 ### 🧮 实用工具
 - **网络计算**: 子网掩码计算器、带宽计算器。
-- **网络传输**: 内置 TFTP/FTP 服务器，端口扫描。
+- **网络传输**: 内置 TFTP 服务器，端口扫描。
 - **知识库**: 本地化运维文档管理，支持全文检索。
 
 ## 📸 截图预览
